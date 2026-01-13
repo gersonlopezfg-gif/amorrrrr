@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Ti ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- ESTÉTICA GENERAL --- */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            background-color: #0f0204;
+            color: white;
+            touch-action: manipulation;
+        }
+
+        .font-script { font-family: 'Great Vibes', cursive; }
+        .font-title { font-family: 'Cinzel', serif; }
+
+        /* --- FONDO ANIMADO --- */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at center bottom, #3d0a11 0%, #000000 100%);
+        }
+
+        /* --- CONTENEDORES --- */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 20px;
+        }
+
+        /* --- TARJETA DE CRISTAL --- */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+            border-radius: 20px;
+        }
+
+        /* --- TEXTOS Y EFECTOS --- */
+        .glowing-date {
+            text-shadow: 0 0 20px rgba(255, 50, 50, 0.6), 0 0 40px rgba(255, 50, 50, 0.3);
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .highlight-red {
+            color: #ff4d6d;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+        }
+
+        /* --- BOTÓN DE CORAZÓN --- */
+        .btn-open {
+            background: linear-gradient(135deg, #d61c4e 0%, #8a1c1c 100%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 25px rgba(214, 28, 78, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-open::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-open:hover::before { left: 100%; }
+        .btn-open:active { transform: scale(0.95); }
+
+        /* --- TRANSICIONES DE PANTALLA --- */
+        .hidden-up {
+            opacity: 0;
+            transform: translateY(-50px) scale(0.9);
+            pointer-events: none;
+        }
+        
+        .hidden-down {
+            opacity: 0;
+            transform: translateY(50px);
+            pointer-events: none;
+        }
+        
+        .visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* --- SCROLL OCULTO --- */
+        .no-scroll::-webkit-scrollbar { display: none; }
+        .no-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* --- ANIMACIÓN FLOTANTE --- */
+        .float { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- FONDO INTERACTIVO -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- PANTALLA 1: BIENVENIDA (LA FECHA) -->
+    <div id="intro-screen" class="screen">
+        <div class="glass-panel p-8 md:p-12 w-full max-w-sm text-center flex flex-col items-center relative overflow-hidden">
+            
+            <!-- Decoración superior -->
+            <div class="text-4xl mb-4 animate-bounce text-red-500">❤️</div>
+
+            <p class="text-sm tracking-widest uppercase text-gray-400 mb-2">Nunca olvidaré el...</p>
+            
+            <!-- LA FECHA IMPORTANTE -->
+            <div class="mb-8 relative">
+                <h1 class="font-title text-4xl md:text-5xl text-white glowing-date leading-tight">
+                    16 <br> <span class="text-3xl md:text-4xl text-red-200">Diciembre</span> <br> 2025
+                </h1>
+                <!-- Destello decorativo -->
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full h-full bg-red-500 blur-3xl opacity-10 rounded-full animate-pulse"></div>
+            </div>
+
+            <p class="font-script text-2xl text-red-200/80 mb-8">El día que todo comenzó.</p>
+
+            <button onclick="openLetter()" class="btn-open px-8 py-3 rounded-full text-white font-bold tracking-widest text-sm uppercase flex items-center gap-2 group cursor-pointer z-20">
+                <span>Leer Carta</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: EL NUEVO POEMA -->
+    <div id="letter-screen" class="screen hidden-down">
+        <div class="glass-panel w-full max-w-md h-[90vh] flex flex-col relative overflow-hidden">
+            
+            <!-- Efecto de luz superior -->
+            <div class="absolute top-0 w-full h-20 bg-gradient-to-b from-red-900/20 to-transparent z-0 pointer-events-none"></div>
+
+            <div class="flex-1 overflow-y-auto no-scroll p-6 md:p-8 relative z-10 text-center">
+                
+                <h2 class="font-script text-5xl text-red-200 mb-8 drop-shadow-lg float">Para Ti</h2>
+
+                <div class="space-y-6 text-lg text-gray-200 font-light leading-relaxed">
+                    <p>La primera vez que te vi<br>
+                    entendí que la belleza no es casualidad,<br>
+                    es una <span class="text-red-300 font-medium">coincidencia perfecta del universo.</span></p>
+                    
+                    <p class="text-sm md:text-base opacity-80">
+                        He conocido personas,<br>
+                        pensé que todos los encuentros eran iguales,<br>
+                        hasta que tu presencia<br>
+                        <span class="italic text-white">desmintió esa teoría.</span>
+                    </p>
+
+                    <div class="w-20 h-px bg-red-500/50 mx-auto my-4"></div>
+
+                    <p>Al mirarte, el <span class="highlight-red">multiverso</span> dejó de ser una idea lejana:<br>
+                    comprendí que en cada universo posible<br>
+                    tu belleza sigue siendo constante.</p>
+
+                    <div class="py-4 bg-white/5 rounded-xl border border-white/10 my-6 backdrop-blur-sm transform rotate-1 shadow-lg">
+                        <p class="mb-2 text-sm uppercase tracking-widest text-red-200 opacity-70">No eres parte del Big Bang,</p>
+                        <span class="font-title text-2xl md:text-3xl text-white block mt-1 glowing-date">Eres el Big Bang</span>
+                        <p class="mt-2 text-sm italic opacity-80 px-4">el instante exacto donde la luz aprendió a ser hermosa.</p>
+                    </div>
+
+                    <p>Tu belleza es infinita,<br>
+                    no se repite, no se agota,<br>
+                    existe con la precisión de una <span class="text-red-300">ley universal</span>.</p>
+
+                    <p>Y si el origen de todo tuviera un rostro,<br>
+                    sin duda<br>
+                    <span class="font-script text-3xl text-red-200">se parecería al tuyo. ✨</span></p>
+                </div>
+
+                <!-- Footer final -->
+                <div class="mt-10 mb-8 p-4 border-t border-red-500/20">
+                    <p class="text-sm font-light italic text-gray-400">
+                        "No sé explicarlo mejor…<br>solo sé que tu belleza es imposible de ignorar."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- ANIMACIÓN DE FONDO (ESTRELLAS Y PÉTALOS) ---
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.speedY = (Math.random() - 0.5) * 0.5;
+                
+                // Color aleatorio: rojo, dorado o blanco
+                const colors = ['rgba(255, 50, 50, ', 'rgba(255, 215, 0, ', 'rgba(255, 255, 255, '];
+                this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+                this.opacity = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                // Efecto de parpadeo
+                this.opacity += (Math.random() - 0.5) * 0.05;
+                if(this.opacity < 0) this.opacity = 0;
+                if(this.opacity > 0.8) this.opacity = 0.8;
+                
+                // Rebote suave en bordes
+                if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.colorBase + this.opacity + ')';
+                ctx.fill();
+            }
+        }
+
+        // Crear partículas
+        function initParticles() {
+            particles = [];
+            const count = window.innerWidth < 600 ? 60 : 120; // Optimizado para móvil
+            for(let i=0; i<count; i++) particles.push(new Particle());
+        }
+
+        // Animación loop
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        initParticles();
+        animate();
+
+        // --- INTERACCIÓN DE CLICK (EXPLOSIÓN DE CORAZONES) ---
+        function drawHeart(x, y, size, opacity) {
+            ctx.save();
+            ctx.globalAlpha = opacity;
+            ctx.translate(x, y);
+            ctx.fillStyle = '#ff1744';
+            ctx.beginPath();
+            ctx.moveTo(0, -size/2);
+            ctx.bezierCurveTo(size/2, -size, size, -size/3, 0, size);
+            ctx.bezierCurveTo(-size, -size/3, -size/2, -size, 0, -size/2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        let hearts = [];
+        function addExplosion(x, y) {
+            for(let i=0; i<10; i++) {
+                hearts.push({
+                    x: x, y: y,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: (Math.random() - 0.5) * 5,
+                    size: Math.random() * 10 + 5,
+                    life: 1
+                });
+            }
+        }
+
+        // Loop separado para corazones de click
+        function animateHearts() {
+            for(let i=0; i<hearts.length; i++) {
+                let h = hearts[i];
+                h.x += h.vx;
+                h.y += h.vy;
+                h.life -= 0.02;
+                drawHeart(h.x, h.y, h.size, h.life);
+                if(h.life <= 0) {
+                    hearts.splice(i, 1);
+                    i--;
+                }
+            }
+            requestAnimationFrame(animateHearts);
+        }
+        animateHearts();
+
+        // Eventos Touch/Click
+        window.addEventListener('click', (e) => addExplosion(e.clientX, e.clientY));
+        window.addEventListener('touchstart', (e) => addExplosion(e.touches[0].clientX, e.touches[0].clientY));
+
+
+        // --- LÓGICA DE NAVEGACIÓN ---
+        function openLetter() {
+            const intro = document.getElementById('intro-screen');
+            const letter = document.getElementById('letter-screen');
+
+            // Animación de salida
+            intro.classList.add('hidden-up');
+            
+            // Animación de entrada
+            letter.classList.remove('hidden-down');
+            letter.classList.add('visible');
+
+            // Explosión de celebración automática
+            setTimeout(() => {
+                addExplosion(window.innerWidth/2, window.innerHeight/2);
+            }, 500);
+        }
+
+    </script>
+</body>
+</html>
